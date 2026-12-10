@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeLearn - Mobile Learning App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="logo" onclick="showPage('home')">CodeLearn<span>.</span></button>
+    <button class="icon-btn" onclick="showPage('dashboard')" aria-label="My profile">♙</button>
+  </header>
+
+  <main>
+    <!-- 1. Home -->
+    <section class="page active" id="home">
+      <div class="hero">
+        <span class="eyebrow">LEARN • PRACTICE • GROW</span>
+        <h1>Turn Your Ideas Into <span>Digital Skills.</span></h1>
+        <p>Learn programming through structured courses, practical lessons and projects.</p>
+        <div class="button-row">
+          <button class="btn primary" onclick="showPage('explore')">Explore Courses</button>
+          <button class="btn secondary" onclick="showPage('login')">Start Learning</button>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><strong>20+</strong><span>Expert Courses</span></div>
+        <div class="stat"><strong>5K+</strong><span>Active Learners</span></div>
+        <div class="stat"><strong>95%</strong><span>Success Rate</span></div>
+        <div class="stat"><strong>24/7</strong><span>Learn Anytime</span></div>
+      </div>
+      <div class="section-head">
+        <h2>Popular Courses</h2>
+        <button class="text-btn" onclick="showPage('explore')">View All →</button>
+      </div>
+      <div id="homeCourses"></div>
+      <div class="card">
+        <span class="eyebrow">WHY CODELEARN?</span>
+        <h2>Build Skills That Matter</h2>
+        <p>Follow organized lessons, practice coding and track your learning progress in one place.</p>
+        <button class="btn secondary full mt" onclick="showPage('about')">Learn About Us</button>
+      </div>
+      <div class="footer">
+        <div class="footer-logo">CodeLearn<span>.</span></div>
+        <p>Empowering the next generation of developers.</p>
+        <div class="footer-links">
+          <button onclick="showPage('about')">About</button>
+          <button onclick="showPage('contact')">Contact Us</button>
+          <button onclick="showPage('faq')">FAQ</button>
+          <button onclick="showPage('pricing')">Pricing</button>
+        </div>
+        <p>© 2026 CodeLearn. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- 2. Login -->
+    <section class="page" id="login">
+      <span class="eyebrow">WELCOME BACK</span>
+      <h1>Student Login</h1>
+      <p>Sign in to continue your learning journey.</p>
+      <div class="form-card">
+        <div class="notice" id="loginNotice"></div>
+        <form id="loginForm">
+          <label>Email Address</label>
+          <input id="loginEmail" type="email" placeholder="student@example.com" required>
+          <label>Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter your password" required>
+          <button class="btn primary full" type="submit">Login to Account</button>
+        </form>
+        <p class="center mt">New student? <button class="text-btn" onclick="showPage('signup')">Create Account</button></p>
+      </div>
+      <p class="small mt">This is a front-end learning prototype. It does not provide secure server-based authentication.</p>
+    </section>
+
+    <!-- 3. Sign up -->
+    <section class="page" id="signup">
+      <span class="eyebrow">JOIN CODELEARN</span>
+      <h1>Create Your Account</h1>
+      <p>Start your programming learning journey.</p>
+      <div class="form-card">
+        <div class="notice" id="signupNotice"></div>
+        <form id="signupForm">
+          <label>Full Name</label>
+          <input id="signupName" type="text" placeholder="Your full name" required>
+          <label>Email Address</label>
+          <input id="signupEmail" type="email" placeholder="student@example.com" required>
+          <label>Password</label>
+          <input id="signupPassword" type="password" minlength="6" placeholder="At least 6 characters" required>
+          <label>Confirm Password</label>
+          <input id="confirmPassword" type="password" minlength="6" placeholder="Confirm password" required>
+          <button class="btn primary full" type="submit">Create Account</button>
+        </form>
+        <p class="center mt">Already registered? <button class="text-btn" onclick="showPage('login')">Login</button></p>
+      </div>
+    </section>
+
+    <!-- 4. Student Dashboard / Profile -->
+    <section class="page" id="dashboard">
+      <span class="eyebrow">STUDENT PORTAL</span>
+      <h1>My Profile</h1>
+      <div class="profile-head">
+        <div class="avatar" id="profileAvatar">S</div>
+        <h2 id="profileName">Student Name</h2>
+        <p id="profileEmail">student@example.com</p>
+        <span class="tag">Student Account</span>
+      </div>
+      <div class="section-head"><h2>Learning Overview</h2></div>
+      <div class="stats-grid">
+        <div class="stat"><strong id="enrolledCount">0</strong><span>Enrolled Courses</span></div>
+        <div class="stat"><strong id="completedCount">0</strong><span>Completed Courses</span></div>
+        <div class="stat"><strong id="lessonCount">0</strong><span>Lessons Completed</span></div>
+        <div class="stat"><strong id="progressPercent">0%</strong><span>Overall Progress</span></div>
+      </div>
+      <div class="section-head"><h2>My Enrolled Courses</h2><button class="text-btn" onclick="showPage('explore')">Add Course +</button></div>
+      <div id="enrolledCourses"></div>
+      <div class="section-head"><h2>My Achievements</h2></div>
+      <div id="achievements"></div>
+      <div class="section-head"><h2>Certificates</h2></div>
+      <div id="certificates"></div>
+      <button class="btn dark full mt" onclick="logoutStudent()">Log Out</button>
+    </section>
+
+    <!-- 5. Course Details -->
+    <section class="page" id="details">
+      <button class="text-btn" onclick="showPage('explore')">← Back to Courses</button>
+      <div class="course-icon large-icon" id="detailIcon">💻</div>
+      <span class="eyebrow">COURSE DETAILS</span>
+      <h1 id="detailTitle">Course Name</h1>
+      <p id="detailDescription"></p>
+      <div class="stats-grid mt">
+        <div class="stat"><strong>Beginner</strong><span>Level</span></div>
+        <div class="stat"><strong>Self-paced</strong><span>Learning</span></div>
+      </div>
+      <div class="card mt">
+        <h2>What You Will Learn</h2>
+        <div class="lesson">✓ Understand the fundamentals</div>
+        <div class="lesson">✓ Practice with examples</div>
+        <div class="lesson">✓ Build practical projects</div>
+        <div class="lesson">✓ Improve problem-solving skills</div>
+      </div>
+      <div class="card">
+        <h2>Course Curriculum</h2>
+        <div id="courseLessons"></div>
+      </div>
+      <div id="enrollmentStatus" class="notice"></div>
+      <button class="btn primary full" id="enrollButton" onclick="enrollCourse()">Enroll in This Course</button>
+    </section>
+
+    <!-- 6. Explore Courses -->
+    <section class="page" id="explore">
+      <span class="eyebrow">LEARN SOMETHING NEW</span>
+      <h1>Explore Courses</h1>
+      <p>Discover courses and develop your programming skills.</p>
+      <input id="courseSearch" type="search" placeholder="Search courses..." aria-label="Search courses">
+      <div id="exploreCourses"></div>
+    </section>
+
+    <!-- 7. Categories -->
+    <section class="page" id="categories">
+      <span class="eyebrow">FIND YOUR INTEREST</span>
+      <h1>Course Categories</h1>
+      <p>Choose a learning area to explore available courses.</p>
+      <div id="categoryCards"></div>
+    </section>
+
+    <!-- 8. About -->
+    <section class="page" id="about">
+      <span class="eyebrow">ABOUT CODELEARN</span>
+      <h1>Learn. Practice. Grow.</h1>
+      <p>CodeLearn is an online learning platform designed to help students develop programming and digital skills through organized courses and practical learning.</p>
+      <div class="card mt">
+        <h2>Our Mission</h2>
+        <p>To make programming education accessible, understandable and engaging for learners.</p>
+      </div>
+      <div class="card">
+        <h2>Our Vision</h2>
+        <p>To empower learners with the knowledge and confidence to build their digital future.</p>
+      </div>
+      <h2>Why Choose CodeLearn?</h2>
+      <div class="card">📚 <strong>Structured Learning</strong><p>Organized lessons for a clear learning path.</p></div>
+      <div class="card">💻 <strong>Practical Projects</strong><p>Apply concepts through coding activities.</p></div>
+      <div class="card">📊 <strong>Track Progress</strong><p>Monitor your learning achievements.</p></div>
+      <div class="card">📱 <strong>Flexible Learning</strong><p>Access your learning experience on mobile.</p></div>
+    </section>
+
+    <!-- 9. Contact -->
+    <section class="page" id="contact">
+      <span class="eyebrow">WE ARE HERE TO HELP</span>
+      <h1>Contact Us</h1>
+      <p>Have a question or feedback? Send us a message.</p>
+      <div class="card mt">
+        <h3>📧 Email Support</h3>
+        <p>support@codelearn.example</p>
+        <h3 class="mt">💬 Student Support</h3>
+        <p>Use the contact form to share your question.</p>
+      </div>
+      <div class="form-card">
+        <div class="notice" id="contactNotice"></div>
+        <form id="contactForm">
+          <label>Full Name</label>
+          <input id="contactName" type="text" placeholder="Enter your name" required>
+          <label>Email Address</label>
+          <input id="contactEmail" type="email" placeholder="Enter your email" required>
+          <label>Subject</label>
+          <input id="contactSubject" type="text" placeholder="Message subject" required>
+          <label>Your Message</label>
+          <textarea id="contactMessage" rows="5" placeholder="Write your message..." required></textarea>
+          <button class="btn primary full" type="submit">Save Message</button>
+        </form>
+      </div>
+      <p class="small mt">Messages are saved in this browser prototype, not sent to a live support team.</p>
+    </section>
+
+    <!-- 10. FAQ -->
+    <section class="page" id="faq">
+      <span class="eyebrow">HELP CENTER</span>
+      <h1>Frequently Asked Questions</h1>
+      <p>Find answers to common questions about CodeLearn.</p>
+      <div class="card mt">
+        <details class="faq-item"><summary>What is CodeLearn?</summary><p>CodeLearn is an online learning platform for programming courses and digital skills.</p></details>
+        <details class="faq-item"><summary>How can I join a course?</summary><p>Open Explore Courses, select a course and choose Enroll.</p></details>
+        <details class="faq-item"><summary>Can I track my progress?</summary><p>Yes. Your student profile displays enrolled courses and completed lessons.</p></details>
+        <details class="faq-item"><summary>Are courses suitable for beginners?</summary><p>Yes. Beginner-friendly topics are included in the course collection.</p></details>
+        <details class="faq-item"><summary>Can I access CodeLearn on mobile?</summary><p>Yes. This prototype uses a mobile-friendly responsive layout.</p></details>
+        <details class="faq-item"><summary>How can I contact support?</summary><p>Visit the Contact Us screen and submit the contact form.</p></details>
+        <details class="faq-item"><summary>When can I earn a certificate?</summary><p>A course completion certificate becomes available after all course lessons are marked complete.</p></details>
+      </div>
+      <button class="btn primary full" onclick="showPage('contact')">Still Need Help? Contact Us</button>
+    </section>
+
+    <!-- 11. Pricing -->
+    <section class="page" id="pricing">
+      <span class="eyebrow">SIMPLE PLANS</span>
+      <h1>Choose Your Learning Plan</h1>
+      <p>Explore sample plans for different learning needs.</p>
+      <div class="card mt">
+        <span class="tag">FREE PLAN</span>
+        <h2 class="price">$0 <small>/ month</small></h2>
+        <p>For learners getting started.</p>
+        <div class="lesson">✓ Course exploration</div>
+        <div class="lesson">✓ Student dashboard</div>
+        <div class="lesson">✓ Progress tracking</div>
+        <button class="btn secondary full" onclick="showPage('signup')">Get Started</button>
+      </div>
+      <div class="card featured">
+        <span class="tag">POPULAR PLAN</span>
+        <h2 class="price">$9 <small>/ month</small></h2>
+        <p>For learners who want more practice.</p>
+        <div class="lesson">✓ All Free Plan features</div>
+        <div class="lesson">✓ Extended course access</div>
+        <div class="lesson">✓ Practical projects</div>
+        <div class="lesson">✓ Progress tracking</div>
+        <button class="btn primary full" onclick="showPage('signup')">Choose Plan</button>
+      </div>
+      <p class="small">Sample pricing for interface demonstration only. No payment system is connected.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-nav="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+    <button class="nav-item" data-nav="explore" onclick="showPage('explore')"><span>▦</span>Courses</button>
+    <button class="nav-item" data-nav="categories" onclick="showPage('categories')"><span>◈</span>Categories</button>
+    <button class="nav-item" data-nav="dashboard" onclick="showPage('dashboard')"><span>♙</span>Profile</button>
+  </nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
